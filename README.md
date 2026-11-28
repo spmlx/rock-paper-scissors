@@ -1,2 +1,2 @@
 # rock-paper-scissors
-a javascript code of the game rock "papaer scissors" (doesn't have UI)
+a javascript code of the game "rock paper scissors" (doesn't have UI)
