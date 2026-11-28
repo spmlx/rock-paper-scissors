@@ -10,8 +10,18 @@ function playerChoice(){
 
     const promptChoice = prompt('What is your choice? : \nRock\nPaper\nScissors');
 
+
     let playChoice = promptChoice.toLowerCase();
-    return playChoice;
+
+    if (playChoice === 'rock' || playChoice === 'paper' || playChoice === 'scissors'){
+            return playChoice;
+    }
+
+    else{
+          alert("Please enter valid input!")
+          return `invalid`;
+    }
+
 }
 
 
@@ -33,6 +43,8 @@ function computerChoice(){
 }
 
 
+
+// COMPARE PLAYER CHOICE AND COMPUTER CHOICE TO DETERMINE ROUND WINNER
 function choiceCompare(playChoice,compChoice){
 
 
@@ -41,37 +53,26 @@ function choiceCompare(playChoice,compChoice){
     // Player = Paper    comp = Rock
     // Player = Scissors comp = Paper
 
-
     // 
+    let playWin = 0
+    let compWin = 0
 
-    playerWin = 0;
-    compWin = 0;
-
-    if ((playChoice === "rock" && compChoice == "scissors") ||
-        (playChoice === "rock" && compChoice == "scissors") ||
-        (playChoice === "rock" && compChoice == "scissors")){
-
-            prompt(`Winner : Player`)
-            return playerWin = 1, compWin = 0;
+    if ((playChoice === "rock" && compChoice ==="scissors") || (playChoice ==="paper" && compChoice === "rock") || (playChoice === "scissors" && compChoice === "paper")){
+            alert(`Winner : Player`)
+            return playWin ++;
         }
 
-    
-    else if (playChoice === compChoice){
-        prompt(`It's a Draw!`)
-        return playWin = 0, compWin = 0;
+    else if (playChoice==compChoice){
+        alert(`It's a DRAW!`)   
+        return;
     }
-
+    
     else{
-        prompt(`Winner : Computer`)
-        return playWin = 0, compWin =1;
+        alert(`Winner : Computer`)
+        return compWin ++;
+
     }
     
 
 }
 
-let player = console.log(playerChoice());
-let computer = console.log(computerChoice());
-
-
-
-console.log()
