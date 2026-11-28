@@ -18,7 +18,6 @@ function playerChoice(){
     }
 
     else{
-          alert("Please enter valid input!")
           return `invalid`;
     }
 
@@ -62,11 +61,16 @@ function choiceCompare(playChoice,compChoice){
             return playWin ++;
         }
 
-    else if (playChoice==compChoice){
+    else if (playChoice===compChoice){
         alert(`It's a DRAW!`)   
         return;
     }
-    
+
+    else if (playChoice === `invalid`){
+        alert(`Invalid input, please try again!`)
+        return `invalid`;
+    }
+
     else{
         alert(`Winner : Computer`)
         return compWin ++;
@@ -76,3 +80,14 @@ function choiceCompare(playChoice,compChoice){
 
 }
 
+
+let play1 = playerChoice();
+let comp1 = computerChoice();
+
+
+console.log(play1);
+console.log(comp1);
+
+let winner = choiceCompare(play1,comp1);
+
+console.log(winner);
