@@ -6,11 +6,9 @@
 
 
 /// GET PLAYER CHOICE BY PROMPT AND CONVERT STRING TO LOWER CASE
-function playerChoice(){
+function getHumanChoice(){
 
     const promptChoice = prompt('What is your choice? : \nRock\nPaper\nScissors');
-
-
     let playChoice = promptChoice.toLowerCase();
 
     if (playChoice === 'rock' || playChoice === 'paper' || playChoice === 'scissors'){
@@ -23,14 +21,12 @@ function playerChoice(){
 
 }
 
-
-
 /// GET COMPUTER CHOICE RANDOMLY
-function computerChoice(){
+function getComputerChoice(){
 
     const ranChoice = Math.floor(Math.random() * 3);
-
     if (ranChoice === 0){
+
         return "rock";
     }
     else if (ranChoice === 1){
@@ -43,51 +39,63 @@ function computerChoice(){
 
 
 
+// 5 round game function
+function playGame(){
+    
+    let rounds = 1;
+    let playWin = 0;
+    let compWin = 0;
+
 // COMPARE PLAYER CHOICE AND COMPUTER CHOICE TO DETERMINE ROUND WINNER
-function choiceCompare(playChoice,compChoice){
+    function playRound(playChoice,compChoice){
 
 
-    /// Player Wins
-    // Player = Rock     comp = Scissors
-    // Player = Paper    comp = Rock
-    // Player = Scissors comp = Paper
 
-    // 
-    let playWin = 0
-    let compWin = 0
+        if ((playChoice === "rock" && compChoice ==="scissors") || (playChoice ==="paper" && compChoice === "rock") || (playChoice === "scissors" && compChoice === "paper")){
+            alert(`ROUND ${rounds} : Player\nPLAYER ${playChoice} | COMPUTER ${compChoice}`);
 
-    if ((playChoice === "rock" && compChoice ==="scissors") || (playChoice ==="paper" && compChoice === "rock") || (playChoice === "scissors" && compChoice === "paper")){
-            alert(`Winner : Player`)
             return playWin ++;
         }
 
-    else if (playChoice===compChoice){
-        alert(`It's a DRAW!`)   
-        return;
+        else if (playChoice===compChoice){
+            alert(`ROUND ${rounds} DRAW\nPLAYER ${playChoice} | COMPUTER ${compChoice}`);
+            return;
+        }
+
+        else if (playChoice === `invalid`){
+            alert(`Invalid input, please try again!\nPLAYER ${playChoice} | COMPUTER ${compChoice}`);
+
+            return `invalid`;
+        }
+
+        else{
+            alert(`ROUND ${rounds} Winner : Computer\nPLAYER ${playChoice} | COMPUTER ${compChoice}`);
+            return compWin ++;
+        }
     }
 
-    else if (playChoice === `invalid`){
-        alert(`Invalid input, please try again!`)
-        return `invalid`;
+    for (rounds; rounds < 6; rounds ++){
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice,computerChoice);
+
+    }
+
+
+    if (playWin > compWin){
+        alert(`GAME WINNER PLAYER\nSCORE:\nPlayer = ${playWin}\nComputer = ${compWin}`);
+    }
+
+    else if (playWin < compWin){
+        alert(`GAME WINNER COMPUTER\nSCORE:\nPlayer = ${playWin}\nComputer = ${compWin}`);
     }
 
     else{
-        alert(`Winner : Computer`)
-        return compWin ++;
+        alert(`GAME IS A TIE\nSCORE:\nPlayer = ${playWin}\nComputer = ${compWin}`);
 
     }
-    
 
 }
 
+playGame();
 
-let play1 = playerChoice();
-let comp1 = computerChoice();
-
-
-console.log(play1);
-console.log(comp1);
-
-let winner = choiceCompare(play1,comp1);
-
-console.log(winner);
